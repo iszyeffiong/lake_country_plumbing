@@ -7,7 +7,7 @@ const navigation = [
   ['/news', 'News & tips'], ['/service-area', 'Service area'], ['/contact', 'Contact'],
 ];
 const imageByService = {
-  'emergency-plumbing': '/images/plumb-smith-logo.svg',
+  'emergency-plumbing': '/images/drain-cleaning-800x520.jpg',
   'drain-cleaning': '/images/drain-cleaning-800x520.jpg',
   'sewer-line-replacement': '/images/sewer-line-replacement-800x520.jpg',
   'jet-rodding': '/images/jet-rodding-800x520.jpg',
@@ -17,8 +17,7 @@ const imageByService = {
 };
 
 function Brand() {
-  // Keep the existing logo artwork as requested; only update its accessible name.
-  return <Link className="brand" to="/"><img src="/images/plumb-smith-logo.svg" alt="Lake Country Plumbing" /></Link>;
+  return <Link className="brand" to="/"><img src="/images/lake-country-plumbing-logo.svg" alt="Lake Country Plumbing" /></Link>;
 }
 
 function Header() {
@@ -103,7 +102,7 @@ function Reviews({ data }) {
 
 function News({ data }) {
   return <><PageIntro kicker="News & tips" title="Useful notes for the house." copy="Browse plumbing tips and updates." />
-    <section className="section"><div className="container cards">{data.posts.map(post => <Link className="card" key={post.slug} to={`/news/${post.slug}`}>
+    <section class="section"><div className="container cards">{data.posts.map(post => <Link className="card" key={post.slug} to={`/news/${post.slug}`}>
       <div><span className="eyebrow">{post.category}</span><h3>{post.title}</h3><p>{post.excerpt}</p></div>
     </Link>)}</div></section></>;
 }

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" role="img" aria-labelledby="title desc">
+  <title id="title">Lake Country Plumbing</title>
+  <desc id="desc">Lake Country in bold black typography above Plumbing in a black sign.</desc>
+  <rect width="640" height="260" fill="#fff"/>
+  <rect x="0" y="0" width="640" height="260" fill="#fff"/>
+  <text x="320" y="105" text-anchor="middle" fill="#111" font-family="Georgia, 'Times New Roman', serif" font-size="58" font-weight="900" letter-spacing="1">LAKE COUNTRY</text>
+  <rect x="92" y="132" width="456" height="92" rx="20" fill="#111" stroke="#111" stroke-width="8"/>
+  <rect x="103" y="143" width="434" height="70" rx="13" fill="#111" stroke="#fff" stroke-width="5"/>
+  <rect x="112" y="152" width="416" height="52" rx="8" fill="#111" stroke="#111" stroke-width="3"/>
+  <text x="320" y="192" text-anchor="middle" fill="#fff" font-family="Georgia, 'Times New Roman', serif" font-size="57" font-weight="900">PLUMBING</text>
+</svg>
