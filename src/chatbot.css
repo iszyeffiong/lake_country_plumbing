@@ -1,40 +1,55 @@
-.chat-toggle {
-  display: grid;
-  place-items: center;
-  width: 60px;
-  height: 60px;
-  padding: 0;
-  border-radius: 50%;
-  font-size: 0;
-  box-shadow: 0 4px 14px #0004;
-  cursor: pointer;
+/* Keep the chat launcher in the familiar lower-right corner, but let users drag it anywhere. */
+.chatbot{
+  position:fixed;
+  right:24px;
+  bottom:24px;
+  z-index:1000;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:10px;
+  touch-action:none;
 }
-
-.chat-toggle::before {
-  content: "";
-  display: block;
-  width: 25px;
-  height: 19px;
-  border: 2px solid #fff;
-  border-radius: 8px;
-  position: relative;
+.chat-toggle{
+  position:relative;
+  display:grid;
+  place-items:center;
+  width:60px;
+  height:60px;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  background:#ffd73f;
+  color:#122957;
+  font-size:0;
+  box-shadow:0 5px 18px #071a3b45;
+  cursor:grab;
+  user-select:none;
+  -webkit-user-select:none;
+  touch-action:none;
 }
-
-.chat-toggle::after {
-  content: "";
-  position: absolute;
-  width: 7px;
-  height: 7px;
-  margin: 20px 0 0 -13px;
-  background: var(--copper);
-  border-left: 2px solid #fff;
-  border-bottom: 2px solid #fff;
-  transform: skew(-25deg) rotate(-35deg);
+.chat-toggle:active{cursor:grabbing}
+.chat-toggle::before{
+  content:"";
+  display:block;
+  width:25px;
+  height:19px;
+  border:2px solid #122957;
+  border-radius:8px;
+  position:relative;
 }
-
-.chat-toggle:focus-visible,
-.chat-panel button:focus-visible,
-.chat-panel input:focus-visible {
-  outline: 3px solid #1b6ea8;
-  outline-offset: 3px;
+.chat-toggle::after{
+  content:"";
+  position:absolute;
+  width:7px;
+  height:7px;
+  margin:20px 0 0 -13px;
+  background:#ffd73f;
+  border-left:2px solid #122957;
+  border-bottom:2px solid #122957;
+  transform:skew(-25deg) rotate(-35deg);
 }
+.chatbot.is-dragging,.chatbot.is-dragging *{cursor:grabbing!important}
+.chatbot.is-dragging{user-select:none;-webkit-user-select:none}
+.chat-toggle:focus-visible,.chat-panel button:focus-visible,.chat-panel input:focus-visible{outline:3px solid #1b6ea8;outline-offset:4px}
+@media(max-width:540px){.chatbot{right:16px;bottom:16px}.chat-toggle{width:56px;height:56px}}
