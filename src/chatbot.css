@@ -1,0 +1,40 @@
+.chat-toggle {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 0;
+  box-shadow: 0 4px 14px #0004;
+  cursor: pointer;
+}
+
+.chat-toggle::before {
+  content: "";
+  display: block;
+  width: 25px;
+  height: 19px;
+  border: 2px solid #fff;
+  border-radius: 8px;
+  position: relative;
+}
+
+.chat-toggle::after {
+  content: "";
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  margin: 20px 0 0 -13px;
+  background: var(--copper);
+  border-left: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: skew(-25deg) rotate(-35deg);
+}
+
+.chat-toggle:focus-visible,
+.chat-panel button:focus-visible,
+.chat-panel input:focus-visible {
+  outline: 3px solid #1b6ea8;
+  outline-offset: 3px;
+}
