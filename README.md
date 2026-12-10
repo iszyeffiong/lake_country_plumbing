@@ -1,6 +1,6 @@
-# PlumbSmith
+# Lake Country Plumbing
 
-A static-first React website preview for Plumb Smith in Sand Springs, Oklahoma.
+A static-first React website preview for Lake Country Plumbing.
 
 ## Run locally
 
@@ -9,7 +9,7 @@ corepack pnpm install
 corepack pnpm run dev
 ```
 
-The Vite preview listens on port 3000. All public copy and service data live under `src/data/site`; `usePublicContent()` returns that bundled data directly. The app does not initialize a backend client, query provider, database, admin login, or API-backed content request.
+The Vite preview listens on port 3000. Public copy and service data live under `src/data/site`; `usePublicContent()` returns the bundled content directly. The app does not initialize a backend client, query provider, database, or API-backed content request.
 
 ## Static build
 
@@ -18,8 +18,8 @@ corepack pnpm install --frozen-lockfile
 corepack pnpm run build:static
 ```
 
-The build writes the static SPA to `dist/public`. `vercel.json` sets this output directory, uses `pnpm run build:static`, and rewrites app routes to `/index.html`.
+The build writes the static SPA to `dist/public`. `vercel.json` configures this output directory and rewrites app routes to `/index.html`.
 
-## Preview behavior
+## Contact and preview behavior
 
-The request forms use native required-field validation and a local confirmation message only. They do not send data, make a fetch/XHR request, or store submissions. Reviews, article copy, hours, area coverage, and business contact details are demo or draft content; replace them with owner-approved information before launch. Generated service imagery is sample imagery and should be replaced by owner-supplied job photos.
+The contact form validates fields locally and does not transmit or store submissions. For a real inquiry, email `lakecounrtyplumbing918@gmail.com`. The location link opens the supplied Google Maps listing. Its short link could not be resolved here, so no street address or phone number has been inferred. The existing logo artwork is intentionally unchanged. Reviews and sample article content should be verified before launch.

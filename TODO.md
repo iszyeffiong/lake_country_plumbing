@@ -1,12 +1,8 @@
-# PlumbSmith implementation outcomes
+# Lake Country Plumbing implementation notes
 
-- [x] **Static-only app boot and content:** Keep the React app and page routes; use bundled demo content for every view; do not make runtime calls to `/api/trpc`, `/api/public/*`, or any database/API endpoint; do not require a server, database, or admin login to render. Implemented through `src/data/site/index.js` and `src/hooks/usePublicContent.js`; server and database remain disabled.
-- [x] **Home and navigation:** Provide responsive shared navigation and footer, owner-led introduction, trust details, service links, and prominent call and quote actions. Implemented. No phone number was supplied, so the preview uses a contact action instead of inventing a call link.
-- [x] **Problem finder:** Let visitors choose a plumbing issue and route to the matching dedicated service page. Implemented with a local select and React Router navigation.
-- [x] **Service pages:** Provide distinct routes and bundled content for emergency plumbing, drain cleaning, sewer line replacement, jet rodding, water heaters, new construction, and remodels. Implemented as seven data-backed service routes with local quote-form preselection.
-- [x] **About and reviews:** Present the business history and owner story with demo content; identify review entries as demo and represent external official review links as placeholders until supplied. Implemented with draft labels and no invented rating or customer quote.
-- [x] **News:** Provide a news index and article routes backed by bundled sample posts. Implemented with six sample articles and local search.
-- [x] **Service area:** Provide static service-area information for Sand Springs and nearby communities. Implemented as a static, clearly marked coverage overview.
-- [x] **Contact and legal:** Provide contact and legal routes; quote/contact forms may validate locally but must not submit to a server or call an API. Implemented with native validation and local-only preview confirmation.
-- [x] **Static build and SPA routing:** Build static files to `dist/public`, use `pnpm run build:static`, and configure a catch-all SPA fallback to `/index.html` for nested routes. Implemented in Vite, `vercel.json`, and the static publication route table; validated with a production build and HTTP checks.
-- [x] **GitHub delivery:** The completed project is in the new private GitHub repository `PlumbSmith`; the repository switch completed after platform verification.
+- [x] Static-only React app with bundled content and no runtime backend or API dependencies.
+- [x] Responsive navigation, home page, service pages, news, reviews, service-area page, and contact form preview.
+- [x] Static build to `dist/public` with Vercel SPA routing.
+- [x] Rebranded site copy and contact links for Lake Country Plumbing; kept existing logo artwork.
+- [ ] Verify the Google Maps street address, business hours, and phone number before displaying them as facts.
+- [ ] Replace sample review/article content and generated service imagery with owner-approved material before launch.
