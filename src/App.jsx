@@ -8,13 +8,13 @@ const photos = [
   { src: 'https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=1200&q=85', alt: 'Plumbing tools and pipework during a repair', title: 'Drain and pipe repairs' },
 ];
 const serviceVisuals = {
-  'emergency-plumbing': { src: '/images/service-emergency-plumbing.svg', alt: 'Pipework with a water leak, representing emergency plumbing' },
-  'drain-cleaning': { src: '/images/service-drain-cleaning.svg', alt: 'A plumber cleaning a household drain with a drain auger' },
-  'sewer-line-replacement': { src: '/images/service-sewer-line.svg', alt: 'A cross-section of a sewer pipe being replaced underground' },
-  'jet-rodding': { src: '/images/service-jet-rodding.svg', alt: 'A high-pressure water jet cleaning the inside of a pipe' },
-  'water-heaters': { src: '/images/service-water-heater.svg', alt: 'A residential hot water heater connected to plumbing pipes' },
-  'new-construction': { src: '/images/service-new-construction.svg', alt: 'New home construction with plumbing rough-in pipes' },
-  remodels: { src: '/images/service-remodel.svg', alt: 'Bathroom remodel with new sink, shower, and plumbing fixtures' },
+  'emergency-plumbing': { src: 'https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=1400&q=85', alt: 'A plumber working on exposed pipes beneath a sink during a home plumbing repair' },
+  'drain-cleaning': { src: 'https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=1400&q=85', alt: 'Plumbing tools and pipework used during a drain repair' },
+  'sewer-line-replacement': { src: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1400&q=85', alt: 'Construction workers carrying out outdoor excavation work for an underground pipe replacement' },
+  'jet-rodding': { src: 'https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=1400&q=85', alt: 'Plumbing equipment and pipework used for drain and sewer cleaning' },
+  'water-heaters': { src: 'https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=1400&q=85', alt: 'A tradesperson working on a residential plumbing installation' },
+  'new-construction': { src: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1400&q=85', alt: 'Construction work at a new building site before plumbing installation is complete' },
+  remodels: { src: 'https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=1400&q=85', alt: 'Plumbing pipework being worked on as part of a home renovation' },
 };
 const facebookUrl = 'https://www.facebook.com/share/1FX16smJbM/';
 const googleReviewsUrl = 'https://maps.app.goo.gl/iX5N9Tvfb7Vf85Y29';
