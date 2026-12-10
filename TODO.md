@@ -9,4 +9,4 @@
 - [x] **Service area:** Provide static service-area information for Sand Springs and nearby communities. Implemented as a static, clearly marked coverage overview.
 - [x] **Contact and legal:** Provide contact and legal routes; quote/contact forms may validate locally but must not submit to a server or call an API. Implemented with native validation and local-only preview confirmation.
 - [x] **Static build and SPA routing:** Build static files to `dist/public`, use `pnpm run build:static`, and configure a catch-all SPA fallback to `/index.html` for nested routes. Implemented in Vite, `vercel.json`, and the static publication route table; validated with a production build and HTTP checks.
-- [ ] **GitHub delivery:** After the UI is built and checked, create/connect the project to a new private GitHub repository named `PlumbSmith` and push the completed project using the authorized repository confirmation flow.
+- [x] **GitHub delivery:** The completed project is in the new private GitHub repository `PlumbSmith`; the repository switch completed after platform verification.
