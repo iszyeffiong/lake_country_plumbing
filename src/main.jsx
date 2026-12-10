@@ -7,6 +7,7 @@ import './styles.css';
 import './chatbot.css';
 import './lower-page.css';
 import './contact-map.css';
+import './lower-polish.css';
 
 function ContactMap() {
   const location = useLocation();
@@ -36,7 +37,11 @@ function AppShell() {
   const location = useLocation();
   useEffect(() => {
     document.body.classList.toggle('contact-page', location.pathname === '/contact');
-    return () => document.body.classList.remove('contact-page');
+    document.body.classList.toggle('news-page', location.pathname === '/news' || location.pathname.startsWith('/news/'));
+    return () => {
+      document.body.classList.remove('contact-page');
+      document.body.classList.remove('news-page');
+    };
   }, [location.pathname]);
 
   return <>

@@ -1,0 +1,10 @@
+/* Footer logo needs a light plaque because the supplied logo artwork itself has a white background. */
+.lower-footer-brand{display:inline-flex;align-items:center;padding:5px 10px;background:#fff;border-radius:4px}
+.lower-footer-brand img{display:block;width:138px;max-height:54px;object-fit:contain;object-position:center;filter:none}
+
+/* Use one consistent branded image treatment for all news/article thumbnails and headers. */
+body.news-page .interior-article-image{position:relative;background:#122957 url('/images/drain-cleaning-800x520.jpg') center 48%/cover no-repeat}
+body.news-page .interior-article-image img{opacity:0}
+body.news-page .interior-article-image::after{content:'LAKE COUNTRY PLUMBING NEWS';position:absolute;inset:auto 10px 10px;padding:9px 11px;background:rgba(18,41,87,.9);color:#fff;font-size:10px;font-weight:800;letter-spacing:.1em;text-align:center}
+body.news-page .interior-hero>img{content:url('/images/drain-cleaning-800x520.jpg')}
+@media(max-width:540px){.lower-footer-brand{padding:4px 8px}.lower-footer-brand img{width:120px;max-height:47px}}
