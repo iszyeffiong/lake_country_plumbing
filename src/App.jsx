@@ -1,42 +1,131 @@
-import { Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, NavLink, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { usePublicContent } from './hooks/usePublicContent.js';
 
-const media = [
+const photos = [
   { src: 'https://images.unsplash.com/photo-1607472586893-edb57bdc0e39?auto=format&fit=crop&w=1400&q=85', alt: 'A plumber working on exposed pipes beneath a sink', title: 'Thoughtful pipework' },
   { src: 'https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=1200&q=85', alt: 'A tradesperson carrying out a home repair', title: 'Careful work at home' },
   { src: 'https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=1200&q=85', alt: 'Plumbing tools and pipework during a repair', title: 'Drain and pipe repairs' },
 ];
 const facebookUrl = 'https://www.facebook.com/share/1FX16smJbM/';
 const googleReviewsUrl = 'https://maps.app.goo.gl/iX5N9Tvfb7Vf85Y29';
+const navItems = [
+  ['/services', 'Services'], ['/about', 'About'], ['/reviews', 'Reviews'],
+  ['/news', 'News & tips'], ['/service-area', 'Service area'], ['/contact', 'Contact'],
+];
 
-function Logo() {
-  return <Link className="brand" to="/" aria-label="Plumb Smith home"><img src="/images/plumb-smith-logo.svg" alt="Plumb Smith — When it happens, give us a call" /></Link>;
+function Brand({ footer = false }) {
+  return <Link className={`brand${footer ? ' brand-footer' : ''}`} to="/" aria-label="Plumb Smith home"><img src="/images/plumb-smith-logo.svg" alt="Plumb Smith — When it happens, give us a call" /></Link>;
 }
 
-function App() {
+function Header({ business }) {
+  const [open, setOpen] = useState(false);
+  const location = useLocation();
+  useEffect(() => setOpen(false), [location.pathname]);
+  useEffect(() => {
+    const closeOnEscape = (event) => { if (event.key === 'Escape') setOpen(false); };
+    document.addEventListener('keydown', closeOnEscape);
+    return () => document.removeEventListener('keydown', closeOnEscape);
+  }, []);
+  return <>
+    <div className="topline"><div className="container topline-inner"><span>Local plumbing in {business.city}</span><span>{business.hours}</span></div></div>
+    <header className="site-header"><div className="container header-inner"><Brand />
+      <button className="menu-toggle" type="button" aria-label={open ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={open} aria-controls="main-navigation" onClick={() => setOpen(!open)}><span /><span /><span /></button>
+      <nav id="main-navigation" className={`main-nav${open ? ' open' : ''}`} aria-label="Main navigation">
+        {navItems.map(([to, label]) => <NavLink key={to} to={to} onClick={() => setOpen(false)} className={({ isActive }) => isActive ? 'active' : ''} end={to === '/services'}>{label}</NavLink>)}
+        <Link className="button button-copper nav-cta" to="/contact" onClick={() => setOpen(false)}>Get in touch</Link>
+      </nav>
+    </div></header>
+  </>;
+}
+
+function Footer({ business, services }) {
+  return <footer className="site-footer"><div className="container footer-main">
+    <div><Brand footer /><p>Practical, owner-led plumbing for Sand Springs and nearby communities.</p></div>
+    <div className="footer-column"><h2>Explore</h2>{navItems.map(([to, label]) => <Link key={to} to={to}>{label}</Link>)}</div>
+    <div className="footer-column"><h2>Services</h2>{services.slice(0, 5).map(service => <Link key={service.slug} to={`/services/${service.slug}`}>{service.title}</Link>)}</div>
+    <div className="footer-column"><h2>Find us</h2><p>{business.address}<br />{business.city}</p><Link to="/contact">Contact and directions</Link><a href={facebookUrl} target="_blank" rel="noreferrer">Facebook ↗</a></div>
+  </div><div className="container footer-bottom"><span>© {new Date().getFullYear()} Plumb Smith · Sand Springs, Oklahoma</span><span>Business details should be confirmed before publication.</span></div></footer>;
+}
+
+function PageIntro({ kicker, title, copy, parent }) {
+  return <section className="page-intro"><div className="container"><p className="breadcrumbs"><Link to="/">Home</Link>{parent && <> <span>/</span> <Link to="/services">Services</Link></>}</p><span className="eyebrow">{kicker}</span><h1>{title}</h1>{copy && <p>{copy}</p>}</div></section>;
+}
+
+function Home({ data }) {
+  const { business, services } = data;
+  return <main>
+    <section className="home-hero"><div className="container hero-grid"><div className="hero-copy"><span className="eyebrow">Plumbing in {business.city}</span><h1>When it happens,<br /><em>give us a call.</em></h1><p>Plumbing help for the jobs that keep your home running—from drains and pipework to water heaters and remodels.</p><div className="hero-actions"><Link className="button button-copper" to="/contact">Get in touch</Link><Link className="text-link" to="/services">Explore services</Link></div></div><div className="hero-image-wrap"><img src={photos[0].src} alt={photos[0].alt} /><span className="image-note">Local plumbing · Sand Springs</span></div></div></section>
+    <section className="section"><div className="container"><div className="section-heading-row"><div><span className="section-kicker">How we can help</span><h2 className="section-heading">Plumbing for the work ahead.</h2></div><Link className="text-link" to="/services">All services →</Link></div><div className="service-grid">{services.slice(0, 6).map(service => <article className="service-card" key={service.slug}><span className="card-number">{String(services.indexOf(service) + 1).padStart(2, '0')}</span><h3>{service.title}</h3><p>{service.short}</p><Link to={`/services/${service.slug}`}>Learn more →</Link></article>)}</div></div></section>
+    <section className="gallery-section"><div className="container"><span className="section-kicker">In and around the home</span><h2 className="section-heading">Real plumbing work, up close.</h2><div className="media-grid">{photos.map(photo => <article className="media-card" key={photo.src}><img src={photo.src} alt={photo.alt} loading="lazy" /><h3>{photo.title}</h3></article>)}</div></div></section>
+    <section className="home-cta"><div className="container cta-inner"><div><span className="section-kicker">Need a hand?</span><h2>Let’s talk about what’s going on.</h2><p>Get in touch with Plumb Smith to discuss your plumbing project.</p></div><Link className="button button-light" to="/contact">Contact Plumb Smith →</Link></div></section>
+  </main>;
+}
+
+function Services({ data }) {
+  return <main><PageIntro kicker="Services" title="Find the right kind of help." copy="Explore the plumbing services listed for Plumb Smith. Contact us to discuss your project and confirm availability." /><section className="section"><div className="container"><div className="service-grid">{data.services.map((service, index) => <article className="service-card" key={service.slug}><span className="card-number">{String(index + 1).padStart(2, '0')}</span><h2>{service.title}</h2><p>{service.short}</p><Link to={`/services/${service.slug}`}>View service →</Link></article>)}</div></div></section></main>;
+}
+
+function ServiceDetail({ data }) {
+  const { slug } = useParams();
+  const service = data.services.find(item => item.slug === slug);
+  if (!service) return <NotFound />;
+  return <main><PageIntro kicker={service.eyebrow || 'Plumbing service'} title={service.title} copy={service.short} parent /><section className="section"><div className="container detail-grid"><div className="detail-copy"><p className="lead-copy">{service.intro}</p><h2>When to ask about this service</h2><ul>{(service.signs || []).map(sign => <li key={sign}>{sign}</li>)}</ul><h2>What to expect</h2><ol>{(service.steps || []).map(step => <li key={step}>{step}</li>)}</ol><Link className="button button-copper" to="/contact">Discuss this service</Link></div><aside className="detail-aside"><span className="section-kicker">Plumb Smith</span><h2>Clear next steps for your home.</h2><p>Tell us what you’re seeing and we’ll help you discuss the right next step.</p><Link to="/contact">Get in touch →</Link></aside></div>{service.faqs?.length > 0 && <div className="container faq-list"><h2>Frequently asked questions</h2>{service.faqs.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</div>}</section></main>;
+}
+
+function About({ data }) {
+  const { business } = data;
+  return <main><PageIntro kicker="About Plumb Smith" title="Local roots. Practical plumbing." copy="A straightforward approach to keeping homes running in Sand Springs and nearby communities." /><section className="section"><div className="container about-grid"><div className="about-photo"><img src={photos[1].src} alt={photos[1].alt} /></div><div><span className="section-kicker">Your local plumbing team</span><h2 className="section-heading">Built around dependable work and clear communication.</h2><p>Plumb Smith serves homeowners in {business.city} and surrounding areas. Whether you’re dealing with a plumbing problem or planning an improvement, start with a conversation about the work and your home.</p><p>{business.note}</p><Link className="button button-copper" to="/contact">Contact Plumb Smith</Link></div></div></section></main>;
+}
+
+function Reviews() {
+  return <main><PageIntro kicker="Reviews" title="Customer feedback." copy="Read current customer ratings and reviews directly on the business’s Google Maps listing." /><section className="section"><div className="container review-panel"><div className="google-mark">G</div><div><span className="section-kicker">Plumb Smith on Google</span><h2>Reviews from local customers</h2><p>Visit the verified listing to see the latest review text, reviewer names, dates, and ratings. We don’t copy or invent review content here.</p><div className="hero-actions"><a className="button button-copper" href={googleReviewsUrl} target="_blank" rel="noreferrer">Read Google reviews ↗</a><a className="text-link" href={googleReviewsUrl} target="_blank" rel="noreferrer">Write a review ↗</a></div></div></div></section></main>;
+}
+
+function News({ data }) {
+  return <main><PageIntro kicker="News & tips" title="Useful notes for the house." copy="Browse plumbing tips and updates from Plumb Smith." /><section className="section"><div className="container news-grid">{data.posts.map(post => <article className="news-card" key={post.slug}><span className="section-kicker">{post.category} · {post.date}</span><h2>{post.title}</h2><p>{post.excerpt}</p><Link to={`/news/${post.slug}`}>Read article →</Link></article>)}</div></section></main>;
+}
+
+function NewsArticle({ data }) {
+  const { slug } = useParams();
+  const post = data.posts.find(item => item.slug === slug);
+  if (!post) return <NotFound />;
+  const paragraphs = Array.isArray(post.body) ? post.body : typeof post.body === 'string' ? post.body.split('\n').filter(Boolean) : [];
+  return <main><PageIntro kicker={`${post.category} · ${post.date}`} title={post.title} copy={post.excerpt} /><article className="section"><div className="container article-copy">{paragraphs.length ? paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>) : <p>This article is a preview. Please contact Plumb Smith for advice specific to your plumbing situation.</p>}<Link className="text-link" to="/news">← Back to news & tips</Link></div></article></main>;
+}
+
+function ServiceArea({ data }) {
+  return <main><PageIntro kicker="Service area" title="Close to Sand Springs." copy="Plumb Smith serves Sand Springs and nearby communities. Contact us to confirm service availability for your address." /><section className="section"><div className="container area-layout"><div><span className="section-kicker">Communities</span><h2 className="section-heading">Local service, nearby.</h2><div className="area-list">{data.areas.map(area => <span key={area}>{area}</span>)}</div><p>Service availability can vary by location and project. Get in touch to confirm coverage.</p><Link className="button button-copper" to="/contact">Ask about your area</Link></div><div className="map-card"><iframe title="Map of Sand Springs, Oklahoma" src="https://www.google.com/maps?q=Sand%20Springs%2C%20Oklahoma&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></div></div></section></main>;
+}
+
+function Contact({ data }) {
+  const [sent, setSent] = useState(false);
+  const address = encodeURIComponent(`${data.business.address}, ${data.business.city}`);
+  return <main><PageIntro kicker="Contact" title="Let’s talk plumbing." copy="Reach out to discuss your project. This preview form does not send or store information." /><section className="section"><div className="container contact-page-grid"><div className="contact-info"><span className="section-kicker">Find Plumb Smith</span><h2>{data.business.name}</h2><p>{data.business.address}<br />{data.business.city}</p><p>{data.business.hours}</p><a className="text-link" href={`https://www.google.com/maps/search/?api=1&query=${address}`} target="_blank" rel="noreferrer">Open in Google Maps ↗</a><div className="map-card"><iframe title="Map showing Plumb Smith's location" src={`https://www.google.com/maps?q=${address}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></div><p><a href={facebookUrl} target="_blank" rel="noreferrer">Visit us on Facebook ↗</a></p></div><form className="contact-form" onSubmit={event => { event.preventDefault(); setSent(true); }}><h2>Send an inquiry</h2><p>Form preview only—your details stay in this browser and are not submitted.</p><label htmlFor="contact-name">Name</label><input id="contact-name" name="name" autoComplete="name" required /><label htmlFor="contact-email">Email</label><input id="contact-email" name="email" type="email" autoComplete="email" required /><label htmlFor="contact-message">How can we help?</label><textarea id="contact-message" name="message" rows="5" required /><button className="button button-copper" type="submit">Show confirmation</button>{sent && <p className="form-success" role="status">Thanks. This is a local preview; your message was not sent. Please contact the business directly.</p>}</form></div></section></main>;
+}
+
+function Legal({ title }) {
+  return <main><PageIntro kicker="Information" title={title} /><section className="section"><div className="container article-copy"><p>This website is a preview for Plumb Smith. Business information and sample content should be verified before publication.</p><p>Contact Plumb Smith directly with questions about services, availability, or business policies.</p></div></section></main>;
+}
+
+function NotFound() {
+  return <main><PageIntro kicker="404" title="Page not found." copy="The page you’re looking for may have moved or may no longer be available." /><section className="section"><div className="container"><Link className="button button-copper" to="/">Return home</Link></div></section></main>;
+}
+
+export default function App() {
   const data = usePublicContent();
-  const business = data.business;
-  const encodedAddress = encodeURIComponent(`${business.address}, ${business.city}`);
-  const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodedAddress}`;
-  const mapEmbedUrl = `https://www.google.com/maps?q=${encodedAddress}&output=embed`;
-  const videoSearchUrl = 'https://www.youtube.com/results?search_query=plumbing+repair+home+plumbing';
-
-  return <div className="site-shell">
-    <style>{`
-      :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#142c3d;background:#f8f7f3;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
-      *{box-sizing:border-box}body{margin:0}a{color:inherit}.site-shell{overflow:hidden}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}.site-header{background:#fff;border-bottom:1px solid #e8e4dc}.header-row{min-height:88px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand img{display:block;width:min(280px,44vw);height:auto}.nav{display:flex;align-items:center;gap:27px;font-size:14px;font-weight:700}.nav a{text-decoration:none}.nav .contact-link,.primary{background:#e8783d;color:#fff;padding:13px 19px;border-radius:4px;text-decoration:none}.hero{background:#10283e;color:#fff;padding:76px 0 70px}.hero-grid{display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:54px}.eyebrow{text-transform:uppercase;letter-spacing:.15em;font-size:12px;font-weight:800;color:#ed9a65}.hero h1{font-size:clamp(44px,6.3vw,76px);line-height:1.02;letter-spacing:-.045em;margin:19px 0}.hero h1 em{font-family:Georgia,serif;color:#f28b50;font-weight:500}.hero p{font-size:18px;line-height:1.7;color:#d4dfe6;max-width:560px}.hero-visual{position:relative}.hero-visual img{width:100%;display:block;border-radius:8px;box-shadow:0 24px 60px #06172480;aspect-ratio:1.25;object-fit:cover}.hero-tag{position:absolute;bottom:18px;left:18px;background:#fff;color:#142c3d;border-radius:4px;padding:12px 16px;font-weight:800;font-size:13px}.hero-actions{display:flex;gap:13px;align-items:center;margin-top:27px}.secondary{border:1px solid #ffffff80;border-radius:4px;padding:12px 18px;text-decoration:none;font-weight:700}.services{padding:80px 0}.section-title{font-size:clamp(32px,4vw,48px);letter-spacing:-.035em;margin:10px 0 13px}.section-intro{color:#61717d;line-height:1.65;max-width:660px}.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:34px}.service-card{background:#fff;border:1px solid #e9e5dd;padding:25px;border-radius:6px;min-height:186px}.service-card h3{margin:0 0 10px;font-size:20px}.service-card p{color:#61717d;line-height:1.6;margin:0}.gallery{background:#eae7df;padding:76px 0}.media-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:32px}.media-card{background:#fff;border-radius:6px;overflow:hidden}.media-card img{display:block;width:100%;aspect-ratio:1.36;object-fit:cover;background:#d8e6e9}.media-card h3{font-size:17px;margin:17px 19px 20px}.media-credit{font-size:12px;color:#61717d;margin-top:14px}.media-credit a{color:#1967d2}.video-callout{margin-top:27px;padding:23px;background:#10283e;color:white;border-radius:6px;display:flex;align-items:center;justify-content:space-between;gap:24px}.video-callout p{margin:6px 0 0;color:#d4dfe6;line-height:1.5}.video-callout a{white-space:nowrap;color:#fff;text-decoration:none;background:#e8783d;padding:12px 16px;border-radius:4px;font-weight:800}.reviews{padding:76px 0;background:#f8f7f3}.review-panel{margin-top:28px;padding:28px;background:#fff;border:1px solid #dadce0;border-radius:8px;box-shadow:0 1px 2px #20212414}.review-panel-top{display:flex;align-items:center;gap:13px}.google-mark{width:42px;height:42px;display:grid;place-items:center;border:1px solid #dadce0;border-radius:50%;font-weight:800;font-size:22px;color:#4285f4}.review-panel strong{display:block;color:#202124}.review-panel small{display:block;color:#70757a;margin-top:4px}.review-stars{color:#fbbc04;letter-spacing:2px;font-size:23px;margin:17px 0 8px}.review-panel p{color:#5f6368;line-height:1.6;margin:0 0 20px}.review-actions{display:flex;flex-wrap:wrap;gap:12px}.review-actions a{display:inline-block;text-decoration:none;color:#1967d2;border:1px solid #dadce0;border-radius:20px;padding:10px 16px;font-size:14px;font-weight:700}.reviews-note{font-size:13px;color:#61717d;margin-top:16px;line-height:1.6}.contact{padding:76px 0;background:#fff}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}.address-card{padding:27px;background:#f8f7f3;border:1px solid #e9e5dd;border-radius:6px}.address-card address{font-style:normal;line-height:1.7;margin:12px 0 18px}.address-card a{font-weight:800;color:#bb592c}.map-frame{display:block;width:100%;height:330px;border:0;border-radius:6px;margin-top:20px;background:#e6e9eb}.social-links{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}.social-links a{font-weight:800;color:#1967d2}.site-footer{background:#0b1c2a;color:#d4dfe6;padding:28px 0;font-size:13px}.footer-row{display:flex;align-items:center;justify-content:space-between;gap:20px}.footer-row img{width:190px;background:white;border-radius:3px;padding:5px}.muted{color:#aab8c2}
-      @media(max-width:760px){.header-row{min-height:76px}.nav{gap:12px;font-size:13px}.nav a:not(.contact-link){display:none}.hero{padding:55px 0}.hero-grid,.contact-grid{grid-template-columns:1fr;gap:30px}.hero-visual{max-width:600px}.card-grid,.media-grid{grid-template-columns:1fr}.media-card img{aspect-ratio:1.7}.services,.gallery,.reviews,.contact{padding:56px 0}.video-callout{align-items:flex-start;flex-direction:column}.footer-row{align-items:flex-start;flex-direction:column}.map-frame{height:290px}}
-    `}</style>
-    <header className="site-header"><div className="wrap header-row"><Logo /><nav className="nav" aria-label="Main navigation"><a href="#services">Services</a><a href="#gallery">Our work</a><a href="#reviews">Reviews</a><a href="#contact">Find us</a><a className="contact-link" href="#contact">Contact</a></nav></div></header>
-    <main>
-      <section className="hero"><div className="wrap hero-grid"><div><span className="eyebrow">Plumbing in {business.city}</span><h1>When it happens,<br /><em>give us a call.</em></h1><p>Plumbing help for the jobs that keep your home running—from drains and pipework to water heaters and remodels.</p><div className="hero-actions"><a className="primary" href="#contact">Get in touch</a><a className="secondary" href="#services">Explore services</a></div></div><div className="hero-visual"><img src={media[0].src} alt={media[0].alt} /><span className="hero-tag">Local plumbing · Sand Springs</span></div></div></section>
-      <section className="services" id="services"><div className="wrap"><span className="eyebrow">How we can help</span><h2 className="section-title">Plumbing for the work ahead.</h2><p className="section-intro">Explore the services listed for Plumb Smith. Confirm availability and project details directly with the business.</p><div className="card-grid">{data.services.slice(0, 6).map(service => <article className="service-card" key={service.slug}><h3>{service.title}</h3><p>{service.short}</p></article>)}</div></div></section>
-      <section className="gallery" id="gallery"><div className="wrap"><span className="eyebrow">In and around the home</span><h2 className="section-title">Real plumbing work, up close.</h2><p className="section-intro">Photography of plumbing work and home repairs, rather than drawn illustrations.</p><div className="media-grid">{media.map(item => <article className="media-card" key={item.src}><img src={item.src} alt={item.alt} loading="lazy" /><h3>{item.title}</h3></article>)}</div><p className="media-credit">Photos served by <a href="https://unsplash.com/" target="_blank" rel="noreferrer">Unsplash</a>.</p><div className="video-callout"><div><strong>Looking for plumbing videos?</strong><p>Watch plumbing repair and home plumbing videos on YouTube.</p></div><a href={videoSearchUrl} target="_blank" rel="noreferrer">Browse videos ↗</a></div></div></section>
-      <section className="reviews" id="reviews"><div className="wrap"><span className="eyebrow">Customer feedback</span><h2 className="section-title">Reviews from Google.</h2><p className="section-intro">See the business's current Google ratings and customer reviews directly on Google Maps.</p><div className="review-panel"><div className="review-panel-top"><span className="google-mark" aria-hidden="true">G</span><div><strong>Plumb Smith on Google</strong><small>Customer ratings and reviews</small></div></div><div className="review-stars" aria-label="Review ratings are shown on Google">★★★★★</div><p>Open the verified Google Maps listing to view the latest review text, reviewer names, dates, and ratings. We don't copy or invent review content here.</p><div className="review-actions"><a href={googleReviewsUrl} target="_blank" rel="noreferrer">Read Google reviews ↗</a><a href={googleReviewsUrl} target="_blank" rel="noreferrer">Write a review ↗</a></div></div></div></section>
-      <section className="contact" id="contact"><div className="wrap contact-grid"><div><span className="eyebrow">Contact and location</span><h2 className="section-title">Find Plumb Smith.</h2><p className="section-intro">View the location on the embedded map or open it in Google Maps.</p></div><div className="address-card"><strong>Plumb Smith</strong><address>{business.address}<br />{business.city}</address><a href={mapsUrl} target="_blank" rel="noreferrer">Open address in Google Maps ↗</a><iframe className="map-frame" src={mapEmbedUrl} title={`Map showing ${business.name} at ${business.address}`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen /><div className="social-links"><a href={facebookUrl} target="_blank" rel="noreferrer">Visit us on Facebook ↗</a><a href={googleReviewsUrl} target="_blank" rel="noreferrer">Google Maps reviews ↗</a></div></div></div></section>
-    </main>
-    <footer className="site-footer"><div className="wrap footer-row"><img src="/images/plumb-smith-logo.svg" alt="Plumb Smith" /><span>© {new Date().getFullYear()} Plumb Smith · Sand Springs, Oklahoma</span><span className="muted">Please verify business details before launch.</span></div></footer>
-  </div>;
+  return <div className="app-shell"><Header business={data.business} /><Routes>
+    <Route path="/" element={<Home data={data} />} />
+    <Route path="/services" element={<Services data={data} />} />
+    <Route path="/services/:slug" element={<ServiceDetail data={data} />} />
+    <Route path="/about" element={<About data={data} />} />
+    <Route path="/reviews" element={<Reviews />} />
+    <Route path="/news" element={<News data={data} />} />
+    <Route path="/news/:slug" element={<NewsArticle data={data} />} />
+    <Route path="/service-area" element={<ServiceArea data={data} />} />
+    <Route path="/contact" element={<Contact data={data} />} />
+    <Route path="/privacy" element={<Legal title="Privacy policy" />} />
+    <Route path="/terms" element={<Legal title="Terms of use" />} />
+    <Route path="*" element={<NotFound />} />
+  </Routes><Footer business={data.business} services={data.services} /></div>;
 }
-
-export default App;
