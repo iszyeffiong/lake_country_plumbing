@@ -1,0 +1,22 @@
+{
+  "routes": [
+    { "path": "/", "title": "Home" },
+    { "path": "/about", "title": "About Plumb Smith" },
+    { "path": "/services", "title": "Plumbing services" },
+    { "path": "/services/emergency-plumbing", "title": "Emergency plumbing" },
+    { "path": "/services/drain-cleaning", "title": "Drain cleaning" },
+    { "path": "/services/sewer-line-replacement", "title": "Sewer line replacement" },
+    { "path": "/services/jet-rodding", "title": "Jet rodding" },
+    { "path": "/services/water-heaters", "title": "Water heaters" },
+    { "path": "/services/new-construction", "title": "New construction" },
+    { "path": "/services/remodels", "title": "Remodel plumbing" },
+    { "path": "/reviews", "title": "Reviews" },
+    { "path": "/news", "title": "News and tips" },
+    { "path": "/news/:slug", "title": "News article" },
+    { "path": "/service-area", "title": "Service area" },
+    { "path": "/contact", "title": "Contact" },
+    { "path": "/privacy", "title": "Privacy policy" },
+    { "path": "/terms", "title": "Terms" },
+    { "path": "*", "title": "Not found" }
+  ]
+}
